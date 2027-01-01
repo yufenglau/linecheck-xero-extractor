@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LineCheck — Xero Multi-Line Invoice Extractor &amp; Math Validator</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">LC</div>
+      <div>
+        <div class="brand-title">LineCheck</div>
+        <div class="brand-sub">Multi-line invoice extractor &amp; Xero CSV validator</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a href="/privacy.html" class="badge badge-privacy" title="Files are processed strictly in memory and never written to disk.">Zero-Data-Retention</a>
+      <button id="creditsPillBtn" class="badge badge-credits" type="button" title="View remaining credits or redeem a license key">BYOK Mode</button>
+      <button id="openPricingBtn" class="btn btn-ghost btn-sm" type="button">Credits / Pricing</button>
+      <button id="toggleSettingsBtn" class="btn btn-ghost btn-sm" type="button">API Settings</button>
+      <button id="loadDemoBtn" class="btn btn-secondary btn-sm" type="button">Load Demo Invoice</button>
+    </div>
+  </header>
+
+  <section id="settingsPanel" class="settings-panel hidden" aria-label="API Settings">
+    <div class="settings-grid">
+      <div class="field">
+        <label for="providerSelect">Extraction Provider</label>
+        <select id="providerSelect">
+          <option value="gemini">Google Gemini (Native PDF + Images)</option>
+          <option value="openai">OpenAI-Compatible (Images PNG/JPG/WEBP)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="apiKeyInput">API Key <span class="muted">(stored in sessionStorage only)</span></label>
+        <input id="apiKeyInput" type="password" autocomplete="off" placeholder="Paste Gemini / OpenAI API key..." />
+      </div>
+      <div class="field" id="modelField">
+        <label for="modelInput">Model</label>
+        <input id="modelInput" type="text" list="geminiModelList" autocomplete="off" spellcheck="false" value="gemini-3.5-flash-lite" />
+        <datalist id="geminiModelList">
+          <option value="gemini-3.5-flash-lite"></option>
+          <option value="gemini-3.6-flash"></option>
+          <option value="gemini-3.8-flash"></option>
+        </datalist>
+      </div>
+      <div class="field hidden" id="baseUrlField">
+        <label for="baseUrlInput">Base URL</label>
+        <input id="baseUrlInput" type="text" value="https://api.openai.com/v1" />
+      </div>
+    </div>
+    <div id="envKeyNotice" class="settings-note">
+      No server env key detected. Paste a key above to extract real PDFs/images, or click <strong>Load Demo Invoice</strong> to test the full audit workflow immediately.
+    </div>
+  </section>
+
+  <div id="toastBanner" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <section class="hero-strip" aria-label="Product Summary">
+    <div class="hero-copy">
+      <strong>Multi-line PDF invoices to zero-error Xero Bills CSV</strong>
+      <span class="hero-sub"> — without Dext&rsquo;s monthly subscription or Hubdoc&rsquo;s manual line-item splitting.</span>
+    </div>
+    <div class="hero-badges">
+      <span class="hero-tag">Deterministic Math Audit</span>
+      <span class="hero-tag">Exact 27-Col Xero CSV</span>
+      <a href="/privacy.html" class="hero-link">RAM-Only Privacy &rarr;</a>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <!-- Left Pane: Source Document -->
+    <section class="pane pane-left">
+      <div class="pane-header">
+        <h2>Source Document</h2>
+        <div class="pane-header-right">
+          <span id="fileMeta" class="muted mono">No file loaded</span>
+          <label for="fileInput" class="btn btn-ghost btn-sm file-trigger">Choose File</label>
+          <input id="fileInput" type="file" accept="application/pdf,image/png,image/jpeg,image/webp" hidden />
+        </div>
+      </div>
+
+      <div class="sample-bar">
+        <select id="sampleSelect" aria-label="Stress-Test Commercial Invoice Samples">
+          <option value="">Stress-test sample PDFs (5 complex cases)...</option>
+        </select>
+        <button id="loadSampleBtn" class="btn btn-secondary btn-sm" type="button">Load Sample PDF</button>
+      </div>
+
+      <div id="groundTruthBox" class="ground-truth-box hidden"></div>
+
+      <div id="dropzone" class="dropzone">
+        <div id="dropzonePrompt" class="dropzone-prompt">
+          <div class="dropzone-icon">PDF</div>
+          <p class="dropzone-title">Drop a multi-line invoice PDF or photo here</p>
+          <p class="dropzone-sub">PDF, PNG, JPG, or WEBP (max ~18 MB) &bull; Processed in memory only</p>
+          <div class="dropzone-buttons">
+            <label for="fileInput" class="btn btn-primary btn-sm">Browse Invoice</label>
+            <button id="dropzoneDemoBtn" class="btn btn-secondary btn-sm" type="button">Try Sample PDF</button>
+          </div>
+        </div>
+        <iframe id="pdfPreview" class="preview-frame hidden" title="Source Invoice PDF Preview"></iframe>
+        <img id="imgPreview" class="preview-image hidden" alt="Source Invoice Image Preview" />
+      </div>
+
+      <div class="pane-footer">
+        <button id="extractBtn" class="btn btn-primary" type="button" disabled>Extract with AI</button>
+        <span id="extractStatus" class="muted">Upload a file or use Load Demo Invoice.</span>
+      </div>
+    </section>
+
+    <!-- Right Pane: Audit & Xero Grid -->
+    <section class="pane pane-right">
+      <!-- Live Reconciliation Strip -->
+      <div class="recon-strip" aria-label="Invoice Reconciliation">
+        <div class="metric">
+          <span class="metric-label">Line Sum</span>
+          <span id="metricComputedSub" class="metric-value mono">0.00</span>
+          <span id="metricSubDelta" class="metric-sub mono">vs Declared 0.00</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Tax</span>
+          <span id="metricTax" class="metric-value mono">0.00</span>
+          <span id="metricAmountsAre" class="metric-sub">Tax Exclusive</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Grand Total</span>
+          <span id="metricComputedTotal" class="metric-value mono">0.00</span>
+          <span id="metricTotalDelta" class="metric-sub mono">vs Declared 0.00</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Errors</span>
+          <span id="metricErrors" class="metric-value mono">0</span>
+          <span class="metric-sub">Must fix</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Warnings</span>
+          <span id="metricWarnings" class="metric-value mono">0</span>
+          <span class="metric-sub">Review</span>
+        </div>
+        <div class="metric metric-status">
+          <span class="metric-label">Xero Readiness</span>
+          <span id="statusPill" class="pill pill-pass">Ready</span>
+        </div>
+      </div>
+
+      <!-- Header & Mapping Controls -->
+      <div class="card header-card">
+        <div class="card-title-row">
+          <h3>Bill Header &amp; Mapping</h3>
+          <div class="supplier-memory-actions">
+            <span id="memoryStatus" class="muted"></span>
+            <button id="saveSupplierBtn" class="btn btn-ghost btn-sm" type="button">Remember Supplier Defaults</button>
+          </div>
+        </div>
+        <div class="header-grid">
+          <div class="field span-2">
+            <label for="contactName">ContactName (Supplier)</label>
+            <input id="contactName" type="text" placeholder="e.g. Apex Precision Components Pte Ltd" />
+          </div>
+          <div class="field">
+            <label for="invoiceNumber">InvoiceNumber</label>
+            <input id="invoiceNumber" type="text" class="mono" placeholder="INV-..." />
+          </div>
+          <div class="field">
+            <label for="reference">Reference / PO</label>
+            <input id="reference" type="text" class="mono" placeholder="PO-..." />
+          </div>
+          <div class="field">
+            <label for="invoiceDate">InvoiceDate (DD/MM/YYYY)</label>
+            <input id="invoiceDate" type="text" class="mono" placeholder="18/12/2026" />
+          </div>
+          <div class="field">
+            <label for="dueDate">DueDate (DD/MM/YYYY)</label>
+            <input id="dueDate" type="text" class="mono" placeholder="17/01/2027" />
+          </div>
+          <div class="field">
+            <label for="currency">Currency</label>
+            <input id="currency" type="text" class="mono" maxlength="6" placeholder="SGD" />
+          </div>
+          <div class="field">
+            <label for="amountsAre">Amounts Are</label>
+            <select id="amountsAre">
+              <option value="exclusive">Tax Exclusive</option>
+              <option value="inclusive">Tax Inclusive</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="declaredSubtotal">Declared Subtotal</label>
+            <input id="declaredSubtotal" type="number" step="0.01" class="mono" />
+          </div>
+          <div class="field">
+            <label for="declaredTax">Declared Tax</label>
+            <input id="declaredTax" type="number" step="0.01" class="mono" />
+          </div>
+          <div class="field">
+            <label for="declaredTotal">Declared Total</label>
+            <input id="declaredTotal" type="number" step="0.01" class="mono" />
+          </div>
+        </div>
+
+        <div class="bulk-bar">
+          <div class="bulk-group">
+            <label for="taxPresetSelect">Tax Preset</label>
+            <select id="taxPresetSelect"></select>
+            <button id="applyTaxAllBtn" class="btn btn-secondary btn-sm" type="button">Apply Tax to All</button>
+          </div>
+          <div class="bulk-group">
+            <label for="defaultAccountInput">Default AccountCode</label>
+            <input id="defaultAccountInput" type="text" class="mono input-sm" placeholder="310" />
+            <button id="applyAccountAllBtn" class="btn btn-secondary btn-sm" type="button">Apply Account to All</button>
+          </div>
+        </div>
+
+        <div id="headerIssuesBox" class="header-issues hidden"></div>
+      </div>
+
+      <!-- Editable Line Items Table -->
+      <div class="card table-card">
+        <div class="card-title-row">
+          <h3>Line Items (<span id="lineCount">0</span>)</h3>
+          <button id="addRowBtn" class="btn btn-secondary btn-sm" type="button">+ Add Line</button>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th class="col-idx">#</th>
+                <th class="col-code">Item Code</th>
+                <th class="col-desc">Description</th>
+                <th class="col-num">Qty</th>
+                <th class="col-num">Unit Amt</th>
+                <th class="col-num">Disc %</th>
+                <th class="col-num">Line Total</th>
+                <th class="col-acct">Acct</th>
+                <th class="col-tax">TaxType</th>
+                <th class="col-audit">Audit</th>
+                <th class="col-del"></th>
+              </tr>
+            </thead>
+            <tbody id="linesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Export Bar -->
+      <div class="export-bar">
+        <div class="export-buttons">
+          <button id="exportXeroBtn" class="btn btn-primary" type="button">Download Xero Bills CSV</button>
+          <button id="exportExcelBtn" class="btn btn-secondary" type="button">Download Excel CSV</button>
+          <button id="copyXeroBtn" class="btn btn-ghost" type="button">Copy Xero CSV</button>
+        </div>
+        <div id="exportHint" class="export-hint">Xero &rarr; Business &rarr; Bills to pay &rarr; Import (choose &ldquo;Tax Exclusive&rdquo;, lands safely in Drafts)</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-pricing">
+      <div class="price-chip"><strong>Free Trial</strong><span>5 invoices &bull; no card</span></div>
+      <div class="price-chip"><strong>Starter Pack</strong><span>$9 / 100 pages &bull; never expires</span></div>
+      <div class="price-chip"><strong>Bulk Pack</strong><span>$29 / 500 pages &bull; never expires</span></div>
+      <div class="price-chip"><strong>BYOK</strong><span>$0 with your own API key</span></div>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy.html">Privacy &amp; Data Handling</a>
+      <button id="openFeedbackBtn" class="link-btn" type="button">Report Issue / Feedback</button>
+      <button id="footerCreditsBtn" class="link-btn" type="button">Redeem License Key</button>
+      <span class="muted">Independent tool &bull; Not affiliated with Xero Limited</span>
+    </div>
+  </footer>
+
+  <!-- Credits & Pricing Modal -->
+  <div id="creditsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="creditsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="creditsModalTitle">Credits &amp; Simple Pay-As-You-Go Pricing</h3>
+        <button id="closeCreditsModalBtn" class="btn-del" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p class="muted" id="creditsModalSummary">Multi-line invoices count as 1 credit per extraction — never extra for 20+ lines.</p>
+      <div class="pricing-grid">
+        <div class="pricing-tier">
+          <div class="tier-name">Free Trial</div>
+          <div class="tier-price">$0</div>
+          <div class="tier-detail">5 invoices included, no signup or credit card required.</div>
+        </div>
+        <div class="pricing-tier pricing-tier-featured">
+          <div class="tier-name">Starter Pack</div>
+          <div class="tier-price">$9 <span class="tier-unit">one-time</span></div>
+          <div class="tier-detail">100 invoice credits. Never expires. Failed extractions don&rsquo;t charge.</div>
+          <a id="buy100Btn" class="btn btn-primary btn-sm tier-btn" href="#" target="_blank" rel="noopener">Buy 100 Credits</a>
+        </div>
+        <div class="pricing-tier">
+          <div class="tier-name">Bulk Pack</div>
+          <div class="tier-price">$29 <span class="tier-unit">one-time</span></div>
+          <div class="tier-detail">500 invoice credits ($0.058/invoice). Ideal for month-end catch-up.</div>
+          <a id="buy500Btn" class="btn btn-secondary btn-sm tier-btn" href="#" target="_blank" rel="noopener">Buy 500 Credits</a>
+        </div>
+      </div>
+
+      <div class="redeem-box">
+        <label for="licenseKeyInput">Have a Lemon Squeezy License Key or Promo Code?</label>
+        <div class="redeem-row">
+          <input id="licenseKeyInput" type="text" class="mono" autocomplete="off" placeholder="Paste license key or promo code..." />
+          <button id="redeemKeyBtn" class="btn btn-primary btn-sm" type="button">Redeem</button>
+        </div>
+        <div id="redeemStatus" class="muted"></div>
+      </div>
+
+      <div class="modal-footer-note">
+        Prefer $0 forever? Open <strong>API Settings</strong> and paste your own Gemini API key (BYOK mode).
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Modal -->
+  <div id="feedbackModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="feedbackModalTitle">Async Feedback / Bug Report</h3>
+        <button id="closeFeedbackModalBtn" class="btn-del" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="field">
+        <label for="feedbackCategory">Category</label>
+        <select id="feedbackCategory">
+          <option value="extraction-bug">Extraction bug (wrong line/tax/total)</option>
+          <option value="xero-import">Xero CSV import issue</option>
+          <option value="feature">Feature request</option>
+          <option value="pricing">Pricing / general feedback</option>
+        </select>
+      </div>
+      <div class="field" style="margin-top:8px;">
+        <label for="feedbackMessage">Message <span class="muted">(do NOT paste real passwords or private keys)</span></label>
+        <textarea id="feedbackMessage" rows="4" placeholder="Describe what happened or what layout broke..."></textarea>
+      </div>
+      <div class="redeem-row" style="margin-top:10px; justify-content: flex-end;">
+        <span id="feedbackStatus" class="muted" style="margin-right:auto;"></span>
+        <button id="submitFeedbackBtn" class="btn btn-primary btn-sm" type="button">Send Feedback</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

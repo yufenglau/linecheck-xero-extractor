@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy &amp; Data Handling — LineCheck</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">LC</div>
+      <div>
+        <div class="brand-title">LineCheck</div>
+        <div class="brand-sub">Privacy &amp; Data Handling</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a href="/" class="btn btn-secondary btn-sm">&larr; Back to Extractor</a>
+    </div>
+  </header>
+
+  <main class="legal-page">
+    <div class="card legal-card">
+      <h1>Privacy &amp; Zero-Data-Retention Policy</h1>
+      <p class="legal-updated">Last updated: January 2027</p>
+
+      <section class="legal-section">
+        <h2>1. Your Invoices Are Never Stored by LineCheck</h2>
+        <p>When you upload a PDF, PNG, JPG, or WEBP invoice, LineCheck decodes the file strictly in server RAM, forwards it to the configured vision model API to extract structured line items, runs deterministic math validation, returns the JSON result to your browser, and immediately discards the file buffer. We do not write uploaded invoices or extracted financial line items to disk, object storage, or any database.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>2. AI Model Provider Terms (Paid vs. Bring-Your-Own-Key)</h2>
+        <ul>
+          <li><strong>Hosted extractions (Free Trial &amp; Credit Packs):</strong> Processed under <strong>Google Gemini Paid Services</strong> API terms. Under Google&rsquo;s Paid Services terms, Google does <strong>not</strong> use your prompts, uploaded invoices, or extracted outputs to train or improve its models, and does not send them to human reviewers for model training. Google may briefly retain automated logs strictly for safety, abuse detection, and legal compliance.</li>
+          <li><strong>Bring-Your-Own-Key (BYOK):</strong> If you paste your own Gemini or OpenAI-compatible API key in <strong>API Settings</strong>, your key is stored only in your browser&rsquo;s <code>sessionStorage</code> (cleared when the tab closes) and sent directly per request. Note: Google&rsquo;s <em>unpaid/free</em> Gemini API tier may use inputs to improve models outside the EEA, Switzerland, and the UK — please link billing to your own key before uploading confidential invoices.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section">
+        <h2>3. Minimal Operational Data We Do Store</h2>
+        <ul>
+          <li><strong>Anonymous session cookie (<code>lc_session</code>):</strong> An HttpOnly, HMAC-signed random identifier used solely to track your remaining free-trial allowance and redeemed credit balance. No account or email signup is required on LineCheck.</li>
+          <li><strong>Rate-limit counter:</strong> A truncated SHA-256 hash of your IP address paired with the current month (e.g., <code>2027-01</code>) so free trials cannot be abused infinitely. We do not store raw IP addresses in the credit ledger.</li>
+          <li><strong>Redeemed license keys / promo codes:</strong> Stored solely as SHA-256 hashes to prevent double redemption. Payments and tax invoices for credit packs are handled directly by <strong>Lemon Squeezy</strong> (Merchant of Record).</li>
+          <li><strong>Supplier defaults (optional):</strong> If you click <em>Remember Supplier Defaults</em>, only your chosen <code>AccountCode</code> and <code>TaxType</code> mapping is stored locally in your own browser&rsquo;s <code>localStorage</code>.</li>
+          <li><strong>Feedback submissions:</strong> Only the message and category you explicitly submit through the Feedback form.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section">
+        <h2>4. Your Accounting Responsibility</h2>
+        <p>LineCheck extracts and validates line items deterministically, and exported CSVs land safely in Xero <strong>Drafts</strong>. Always verify tax codes, account codes, and totals before approving bills or filing tax returns.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>5. Trademark Disclaimer</h2>
+        <p>LineCheck is an independent tool. It is not affiliated with, endorsed by, sponsored by, or certified by Xero Limited. &ldquo;Xero&rdquo; is a trademark of Xero Limited.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

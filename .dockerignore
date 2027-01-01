@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+.env.*
+data
+node_modules
+tests
+LAUNCH_PLAYBOOK.md
+*.log
+.DS_Store
+Thumbs.db

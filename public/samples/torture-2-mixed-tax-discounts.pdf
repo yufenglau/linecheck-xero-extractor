@@ -1,0 +1,184 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 9614 >>
+stream
+0.06 0.09 0.16 rg 0 748 595 94 re f
+BT /F2 13.5 Tf 1 1 1 rg 1 0 0 1 36 808 Tm (MERIDIAN AUTOMATION & LOGISTICS PTE LTD) Tj ET
+BT /F1 8.2 Tf 0.78 0.83 0.88 rg 1 0 0 1 36 790 Tm (9 Changi North Way, #04-02, Singapore 498772) Tj ET
+BT /F1 8.2 Tf 0.78 0.83 0.88 rg 1 0 0 1 36 776 Tm (UEN / GST Reg: 2016-55904-H) Tj ET
+BT /F2 15 Tf 0.2 0.83 0.6 rg 1 0 0 1 474.85 808 Tm (TAX INVOICE) Tj ET
+BT /F3 10 Tf 1 1 1 rg 1 0 0 1 505 788 Tm (MAL-88201) Tj ET
+BT /F1 8 Tf 0.78 0.83 0.88 rg 1 0 0 1 514.12 772 Tm (Page 1 of 1) Tj ET
+0.97 0.98 0.99 rg 36 666 250 68 re f
+0.6 w 0.8 0.84 0.88 RG 36 666 m 286 666 l S
+0.6 w 0.8 0.84 0.88 RG 36 734 m 286 734 l S
+BT /F2 7.5 Tf 0.39 0.45 0.55 rg 1 0 0 1 46 718 Tm (BILL TO) Tj ET
+BT /F2 9.2 Tf 0.06 0.09 0.16 rg 1 0 0 1 46 703 Tm (Kestrel Automation Engineering Pte Ltd) Tj ET
+BT /F1 8.2 Tf 0.28 0.33 0.41 rg 1 0 0 1 46 689 Tm (42 Pioneer Road North, #02-11) Tj ET
+BT /F1 8.2 Tf 0.28 0.33 0.41 rg 1 0 0 1 46 677 Tm (Singapore 628478 | Attn: Accounts Payable) Tj ET
+0.97 0.98 0.99 rg 302 666 257 68 re f
+0.6 w 0.8 0.84 0.88 RG 302 666 m 559 666 l S
+0.6 w 0.8 0.84 0.88 RG 302 734 m 559 734 l S
+BT /F2 8 Tf 0.39 0.45 0.55 rg 1 0 0 1 314 718 Tm (Invoice / Doc Date:) Tj ET
+BT /F3 8 Tf 0.06 0.09 0.16 rg 1 0 0 1 499 718 Tm (21/12/2026) Tj ET
+BT /F2 8 Tf 0.39 0.45 0.55 rg 1 0 0 1 314 704 Tm (Due Date:) Tj ET
+BT /F3 8 Tf 0.06 0.09 0.16 rg 1 0 0 1 499 704 Tm (20/01/2027) Tj ET
+BT /F2 8 Tf 0.39 0.45 0.55 rg 1 0 0 1 314 690 Tm (PO / Reference:) Tj ET
+BT /F3 8 Tf 0.06 0.09 0.16 rg 1 0 0 1 489.4 690 Tm (PO-2026-2104) Tj ET
+BT /F2 8 Tf 0.39 0.45 0.55 rg 1 0 0 1 314 676 Tm (Currency:) Tj ET
+BT /F3 8 Tf 0.06 0.09 0.16 rg 1 0 0 1 455.8 676 Tm (SGD \(Tax Exclusive\)) Tj ET
+0.12 0.16 0.23 rg 36 622 523 22 re f
+BT /F2 7.4 Tf 1 1 1 rg 1 0 0 1 42 629 Tm (CODE) Tj ET
+BT /F2 7.4 Tf 1 1 1 rg 1 0 0 1 112 629 Tm (DESCRIPTION) Tj ET
+BT /F2 7.4 Tf 1 1 1 rg 1 0 0 1 314.678 629 Tm (QTY) Tj ET
+BT /F2 7.4 Tf 1 1 1 rg 1 0 0 1 370.904 629 Tm (UNIT) Tj ET
+BT /F2 7.4 Tf 1 1 1 rg 1 0 0 1 413.13 629 Tm (DISC%) Tj ET
+BT /F2 7.4 Tf 1 1 1 rg 1 0 0 1 478.678 629 Tm (GST) Tj ET
+BT /F2 7.4 Tf 1 1 1 rg 1 0 0 1 519.034 629 Tm (NET \(SGD\)) Tj ET
+0.5 w 0.88 0.91 0.94 RG 36 588 m 559 588 l S
+BT /F3 6.9 Tf 0.2 0.25 0.33 rg 1 0 0 1 42 601 Tm (PLC-CPU-1214) Tj ET
+BT /F1 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 112 601 Tm (Compact PLC Controller 14DI/10DO) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 321.38 601 Tm (2) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 358.28 601 Tm (680.00) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 427.38 601 Tm (-) Tj ET
+BT /F2 6.9 Tf 0.05 0.45 0.32 rg 1 0 0 1 482.962 601 Tm (9%) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 516.04 601 Tm (1,360.00) Tj ET
+0.98 0.985 0.992 rg 36 554 523 34 re f
+0.5 w 0.88 0.91 0.94 RG 36 554 m 559 554 l S
+BT /F3 6.9 Tf 0.2 0.25 0.33 rg 1 0 0 1 42 567 Tm (HMI-TP700) Tj ET
+BT /F1 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 112 567 Tm (7-Inch Industrial Touch Panel HMI) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 321.38 567 Tm (3) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 358.28 567 Tm (520.00) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 422.76 567 Tm (5%) Tj ET
+BT /F2 6.9 Tf 0.05 0.45 0.32 rg 1 0 0 1 482.962 567 Tm (9%) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 516.04 567 Tm (1,482.00) Tj ET
+0.5 w 0.88 0.91 0.94 RG 36 520 m 559 520 l S
+BT /F3 6.9 Tf 0.2 0.25 0.33 rg 1 0 0 1 42 533 Tm (VFD-2K2-3P) Tj ET
+BT /F1 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 112 533 Tm (AC Variable Frequency Drive 2.2kW 400V) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 321.38 533 Tm (4) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 358.28 533 Tm (400.00) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 408.9 533 Tm (12.5%) Tj ET
+BT /F2 6.9 Tf 0.05 0.45 0.32 rg 1 0 0 1 482.962 533 Tm (9%) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 516.04 533 Tm (1,400.00) Tj ET
+0.98 0.985 0.992 rg 36 486 523 34 re f
+0.5 w 0.88 0.91 0.94 RG 36 486 m 559 486 l S
+BT /F3 6.9 Tf 0.2 0.25 0.33 rg 1 0 0 1 42 499 Tm (ENC-CAB-800) Tj ET
+BT /F1 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 112 499 Tm (IP66 Stainless Control Enclosure 800x600) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 321.38 499 Tm (2) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 358.28 499 Tm (490.00) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 427.38 499 Tm (-) Tj ET
+BT /F2 6.9 Tf 0.05 0.45 0.32 rg 1 0 0 1 482.962 499 Tm (9%) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 525.28 499 Tm (980.00) Tj ET
+0.5 w 0.88 0.91 0.94 RG 36 452 m 559 452 l S
+BT /F3 6.9 Tf 0.2 0.25 0.33 rg 1 0 0 1 42 465 Tm (SW-IND-8P) Tj ET
+BT /F1 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 112 465 Tm (Managed Industrial Ethernet Switch 8-Port) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 321.38 465 Tm (2) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 358.28 465 Tm (345.00) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 427.38 465 Tm (-) Tj ET
+BT /F2 6.9 Tf 0.05 0.45 0.32 rg 1 0 0 1 482.962 465 Tm (9%) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 525.28 465 Tm (690.00) Tj ET
+0.98 0.985 0.992 rg 36 418 523 34 re f
+0.5 w 0.88 0.91 0.94 RG 36 418 m 559 418 l S
+BT /F3 6.9 Tf 0.2 0.25 0.33 rg 1 0 0 1 42 431 Tm (CBL-M12-10M) Tj ET
+BT /F1 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 112 431 Tm (M12 A-Coded Sensor Cable 10m) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 316.76 431 Tm (15) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 362.9 431 Tm (22.00) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 427.38 431 Tm (-) Tj ET
+BT /F2 6.9 Tf 0.05 0.45 0.32 rg 1 0 0 1 482.962 431 Tm (9%) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 525.28 431 Tm (330.00) Tj ET
+0.5 w 0.88 0.91 0.94 RG 36 384 m 559 384 l S
+BT /F3 6.9 Tf 0.2 0.25 0.33 rg 1 0 0 1 42 397 Tm (INST-COMM-DAY) Tj ET
+BT /F1 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 112 397 Tm (On-Site Commissioning & FAT Support) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 321.38 397 Tm (2) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 358.28 397 Tm (650.00) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 427.38 397 Tm (-) Tj ET
+BT /F2 6.9 Tf 0.05 0.45 0.32 rg 1 0 0 1 482.962 397 Tm (9%) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 516.04 397 Tm (1,300.00) Tj ET
+0.98 0.985 0.992 rg 36 350 523 34 re f
+0.5 w 0.88 0.91 0.94 RG 36 350 m 559 350 l S
+BT /F3 6.9 Tf 0.2 0.25 0.33 rg 1 0 0 1 42 363 Tm (FRT-INTL-AIR) Tj ET
+BT /F1 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 112 363 Tm (Intl Air Freight \(Frankfurt -> SIN\) [ZR]) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 321.38 363 Tm (1) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 349.04 363 Tm (1,140.00) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 427.38 363 Tm (-) Tj ET
+BT /F2 6.9 Tf 0.55 0.32 0.08 rg 1 0 0 1 458.329 363 Tm (0% Exempt) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 516.04 363 Tm (1,140.00) Tj ET
+0.5 w 0.88 0.91 0.94 RG 36 316 m 559 316 l S
+BT /F3 6.9 Tf 0.2 0.25 0.33 rg 1 0 0 1 42 329 Tm (CUST-DUTY-DISB) Tj ET
+BT /F1 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 112 329 Tm (Customs Duty & Port Disbursement [OS]) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 321.38 329 Tm (1) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 358.28 329 Tm (318.50) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 427.38 329 Tm (-) Tj ET
+BT /F2 6.9 Tf 0.55 0.32 0.08 rg 1 0 0 1 458.329 329 Tm (0% Exempt) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 525.28 329 Tm (318.50) Tj ET
+0.98 0.985 0.992 rg 36 282 523 34 re f
+0.5 w 0.88 0.91 0.94 RG 36 282 m 559 282 l S
+BT /F3 6.9 Tf 0.2 0.25 0.33 rg 1 0 0 1 42 295 Tm (INS-CARGO-ZR) Tj ET
+BT /F1 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 112 295 Tm (Marine Cargo Transit Insurance [ZR]) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 321.38 295 Tm (1) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 362.9 295 Tm (95.00) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 427.38 295 Tm (-) Tj ET
+BT /F2 6.9 Tf 0.55 0.32 0.08 rg 1 0 0 1 458.329 295 Tm (0% Exempt) Tj ET
+BT /F3 7.7 Tf 0.06 0.09 0.16 rg 1 0 0 1 529.9 295 Tm (95.00) Tj ET
+0.97 0.98 0.99 rg 36 168 260 96 re f
+0.6 w 0.8 0.84 0.88 RG 36 264 m 296 264 l S
+0.6 w 0.8 0.84 0.88 RG 36 168 m 296 168 l S
+BT /F2 7.6 Tf 0.39 0.45 0.55 rg 1 0 0 1 46 246 Tm (TAX BREAKDOWN SUMMARY) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 1 0 0 1 46 229 Tm (Standard-Rated Supplies \(before rebate\):) Tj ET
+BT /F3 7.8 Tf 0.06 0.09 0.16 rg 1 0 0 1 248.56 229 Tm (7,542.00) Tj ET
+BT /F2 7.8 Tf 0.72 0.11 0.11 rg 1 0 0 1 46 214 Tm (Less: Q4 Volume Rebate \(9% GST adj.\):) Tj ET
+BT /F3 7.8 Tf 0.72 0.11 0.11 rg 1 0 0 1 253.24 214 Tm (-285.00) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 1 0 0 1 46 199 Tm (Net Taxable Amount \(9% GST\):) Tj ET
+BT /F3 7.8 Tf 0.06 0.09 0.16 rg 1 0 0 1 248.56 199 Tm (7,257.00) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 1 0 0 1 46 184 Tm (Zero-Rated / Exempt Supplies \(0%\):) Tj ET
+BT /F3 7.8 Tf 0.06 0.09 0.16 rg 1 0 0 1 248.56 184 Tm (1,553.50) Tj ET
+0.97 0.98 0.99 rg 316 168 243 96 re f
+0.8 w 0.8 0.84 0.88 RG 316 264 m 559 264 l S
+0.8 w 0.8 0.84 0.88 RG 316 168 m 559 168 l S
+BT /F1 8.4 Tf 0.06 0.09 0.16 rg 1 0 0 1 328 244 Tm (Gross Items Subtotal) Tj ET
+BT /F3 8.5 Tf 0.06 0.09 0.16 rg 1 0 0 1 508.2 244 Tm (9,095.50) Tj ET
+BT /F2 8.2 Tf 0.72 0.11 0.11 rg 1 0 0 1 328 227 Tm (Less: Q4 Volume Rebate \(Global\)) Tj ET
+BT /F3 8.5 Tf 0.72 0.11 0.11 rg 1 0 0 1 513.3 227 Tm (-285.00) Tj ET
+BT /F2 8.4 Tf 0.06 0.09 0.16 rg 1 0 0 1 328 210 Tm (Net Subtotal \(Excl. GST\)) Tj ET
+BT /F3 8.5 Tf 0.06 0.09 0.16 rg 1 0 0 1 508.2 210 Tm (8,810.50) Tj ET
+BT /F1 8.2 Tf 0.06 0.09 0.16 rg 1 0 0 1 328 194 Tm (GST \(9% on 7,257.00 only\)) Tj ET
+BT /F3 8.5 Tf 0.06 0.09 0.16 rg 1 0 0 1 518.4 194 Tm (653.13) Tj ET
+0.9 w 0.06 0.09 0.16 RG 326 187 m 549 187 l S
+BT /F2 9.2 Tf 0.06 0.09 0.16 rg 1 0 0 1 328 175 Tm (TOTAL DUE \(SGD\)) Tj ET
+BT /F3 9.6 Tf 0.06 0.09 0.16 rg 1 0 0 1 502.92 175 Tm (9,463.63) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000339 00000 n 
+0000000485 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+10150
+%%EOF

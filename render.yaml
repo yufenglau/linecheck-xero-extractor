@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: linecheck-xero-extractor
+    runtime: node
+    plan: free
+    buildCommand: npm run generate-sample && npm run generate-torture
+    startCommand: node server.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: FREE_TRIAL_LIMIT
+        value: "5"
+      - key: MAX_DAILY_HOSTED_EXTRACTIONS
+        value: "200"
+      - key: PROMO_CODES
+        sync: false
+      - key: LEMON_STORE_ID
+        sync: false
+      - key: LEMON_VARIANT_100
+        sync: false
+      - key: LEMON_VARIANT_500
+        sync: false
+      - key: CHECKOUT_URL_100
+        sync: false
+      - key: CHECKOUT_URL_500
+        sync: false
+      - key: FEEDBACK_WEBHOOK_URL
+        sync: false

@@ -1,0 +1,15 @@
+{
+  "name": "xero-line-item-extractor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "generate-sample": "node lib/sample-pdf.mjs",
+    "generate-torture": "node lib/torture-samples.mjs"
+  }
+}
